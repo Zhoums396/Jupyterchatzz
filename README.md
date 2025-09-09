@@ -18,8 +18,11 @@
 # 安装扩展
 pip install -e .
 
-# 或者从PyPI安装（未发布）
-# pip install jupyterchatzz
+# 或者从PyPI安装
+pip install jupyterchatzz
+
+# 配置
+npm run build
 ```
 
 ## 使用方法
@@ -27,13 +30,7 @@ pip install -e .
 ### 1. 启动JupyterLab
 
 ```bash
-python -m jupyter lab
-```
-
-或使用我们的便捷脚本：
-
-```bash
-python start_jupyterlab.py
+python -m jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 ```
 
 ### 2. 启动MCP服务器
@@ -41,13 +38,14 @@ python start_jupyterlab.py
 在另一个终端中：
 
 ```bash
-python -m jupyter_mcp_server.server --port 8080
-```
-
-或使用我们的便捷脚本：
-
-```bash
-python ../start_mcp_server.py
+python -m jupyter_mcp_server.server 
+       --transport streamable-http
+       --document-url http://localhost:8888
+       --document-token <notebook-token-id>
+       --document-id <notebook-name>
+       --runtime-url http://localhost:8888
+       --runtime-token <notebook-token-id>
+       --port 4040
 ```
 
 ### 3. 配置并连接MCP服务器
