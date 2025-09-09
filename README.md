@@ -21,7 +21,7 @@ pip install -e .
 # 或者从PyPI安装
 pip install jupyterchatzz
 
-# 配置
+# 本地Jupaterchatzz根目录配置
 npm run build
 ```
 
